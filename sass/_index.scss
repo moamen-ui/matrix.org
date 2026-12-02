@@ -404,14 +404,14 @@
 
         .blog-preview-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 28px;
             max-width: 60rem;
             margin: 0 auto 2rem auto;
             text-align: left;
 
             @media (max-width: 59rem) {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -424,6 +424,8 @@
             gap: 12px;
             text-decoration: none;
             color: #fff;
+            min-width: 0;
+            overflow-wrap: break-word;
             @include clickable-card(#666);
 
             h3 {
